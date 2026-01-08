@@ -1,7 +1,7 @@
-<h2>{{ $product->name }}</h2>
+<h2>{{ $productName }}</h2>
 
 <p>
-    Current stock: <strong>{{ $product->stock }}</strong>
+    Current stock: <strong>{{ $stock }}</strong>
 </p>
 
 <p><strong>{{ $description }}</strong></p>

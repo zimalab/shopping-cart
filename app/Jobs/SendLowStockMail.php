@@ -17,7 +17,8 @@ class SendLowStockMail implements ShouldQueue
      * Create a new job instance.
      */
     public function __construct(
-        private Product $product,
+        private string $productName,
+        private int $stock,
         private StockAlertLevel $alertLevel
     )
     {}
@@ -27,6 +28,6 @@ class SendLowStockMail implements ShouldQueue
      */
     public function handle(): void
     {
-        Mail::send(new LowStockMail($this->product, $this->alertLevel));
+        Mail::send(new LowStockMail($this->productName, $this->stock, $this->alertLevel));
     }
 }

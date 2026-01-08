@@ -20,7 +20,8 @@ class LowStockMail extends Mailable
      * Create a new message instance.
      */
     public function __construct(
-        private Product $product,
+        private string $productName,
+        private int $stock,
         private StockAlertLevel $alertLevel
     )
     {}
@@ -45,7 +46,8 @@ class LowStockMail extends Mailable
         return new Content(
             view: 'emails.low-stock-mail',
             with: [
-                'product' => $this->product,
+                'productName' => $this->productName,
+                'stock' => $this->stock,
                 'description' => $this->alertLevel->description(),
             ]
         );

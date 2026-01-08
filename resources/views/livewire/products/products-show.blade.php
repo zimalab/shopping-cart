@@ -41,10 +41,19 @@
                 {{ $product->description ?? 'No description provided.' }}
             </div>
 
-            <livewire:cart.add-to-cart
-                :product="$product"
-                :key="$product->id"
-            />
+            @auth
+                <livewire:cart.add-to-cart
+                    :product="$product"
+                    :key="$product->id"
+                />
+            @else
+                <div class="mt-2">
+                    <a href="{{ route('login') }}"
+                       class="rounded-md bg-red-600 px-4 py-2 text-white hover:bg-red-700 transition">
+                        Login to add
+                    </a>
+                </div>
+            @endauth
         </div>
     </div>
 </div>

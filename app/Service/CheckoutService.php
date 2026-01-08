@@ -48,7 +48,7 @@ class CheckoutService
 
                 if ($newAlertLevel !== $currentLevel && $newAlertLevel !== null) {
                     $product->stock_alert_level = $newAlertLevel->value;
-                    SendLowStockMail::dispatch($product, $newAlertLevel);
+                    SendLowStockMail::dispatch($product->getName(), $product->stock, $newAlertLevel);
                 } elseif ($newAlertLevel === null) {
                     $product->stock_alert_level = null;
                 }
